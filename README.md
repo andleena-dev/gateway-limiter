@@ -20,3 +20,7 @@ rate-limit:
   limit-per-minute: 5
   window-ttl-seconds: 70
   retry-after-cap-seconds: 60
+  ## Rate Limiter & CI
+- **Endpoint:** `GET /api/data` with `X-User-Id` header (Redis-backed limit: 5 requests/minute, returns `429` on excess).
+- **Local run:** `docker compose up -d --build` (stop & clean: `docker compose down -v`).
+- **CI:** GitHub Actions (`.github/workflows/ci.yml`) runs Maven packaging (`mvn -B -DskipTests package`) and Docker image build on `main`.
