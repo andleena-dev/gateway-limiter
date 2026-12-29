@@ -3,10 +3,16 @@
 A resilient, Redis-backed per-user rate limiter built with Spring Boot.
 
 ## Features
-- **Fixed-Window Rate Limiting**: Uses `OncePerRequestFilter` and Redis atomic increments (`rl:<userId>:<window>`).
-- **Fail-Open Resiliency**: If Redis is unavailable, requests fail open (HTTP `200`) instead of crashing the API.
-- **Standardized Headers & JSON Errors**: Sets `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `Retry-After` headers, and returns a structured JSON payload on HTTP `429`.
-- **Externalized Config**: Limits, TTL, and retry-after caps are configurable via `application.yml`.
+- Per-user rate limiting enforced via servlet filter (`RateLimitFilter.java`)
+- Externalized configuration (`limit-per-minute`, `window-ttl-seconds`, `retry-after-cap-seconds`)
+- Standardized `429 Too Many Requests` JSON responses with `Retry-After` guidance
+- Local Redis orchestration via Docker Compose
+
+## Architecture & Flow
+1. Incoming request enters `RateLimitFilter` and resolves the user identifier.
+2. Redis tracks request counts for the active window using the configured TTL.
+3. Requests within `rate-limit.limit-per-minute` proceed to controllers (`HealthController`, `RateLimitController`).
+4. Requests exceeding the limit are rejected with HTTP `429` and JSON error payload.
 
 ## Configuration (`src/main/resources/application.yml`)
 ```yaml
