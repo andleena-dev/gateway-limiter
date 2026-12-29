@@ -1,3 +1,4 @@
+[![CI](https://github.com/andleena-dev/gateway-limiter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/andleena-dev/gateway-limiter/actions/workflows/ci.yml)
 # Gateway Limiter
 
 A resilient, Redis-backed per-user rate limiter built with Spring Boot.
