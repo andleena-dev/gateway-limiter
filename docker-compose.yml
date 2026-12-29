@@ -8,19 +8,17 @@ services:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       timeout: 3s
-      retries: 5
-      start_period: 5s
+      retries: 10
 
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    build: .
     container_name: gateway-limiter
     ports:
       - "8080:8080"
-    environment:
-      SPRING_DATA_REDIS_HOST: redis
-      SPRING_DATA_REDIS_PORT: "6379"
     depends_on:
       redis:
         condition: service_healthy
+    environment:
+      SPRING_DATA_REDIS_HOST: gateway-redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_AUTOCONFIGURE_EXCLUDE: org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration,org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
