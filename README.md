@@ -27,3 +27,10 @@ rate-limit:
 - **Endpoint:** `GET /api/data` with `X-User-Id` header (Redis-backed limit: 5 requests/minute, returns `429` on excess).
 - **Local run:** `docker compose up -d --build` (stop & clean: `docker compose down -v`).
 - **CI:** GitHub Actions (`.github/workflows/ci.yml`) runs Maven tests & packaging (`mvn -B test package`) and Docker image build on `main`.
+## Demo / Screenshots
+
+### 1. Allowed Request (`200 OK`)
+![200 OK Response](screenshots/ok-response.png)
+
+### 2. Rate Limit Exceeded (`429 Too Many Requests`)
+![429 Too Many Requests](screenshots/rate-limit-429.png)
